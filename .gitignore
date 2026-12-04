@@ -1,0 +1,56 @@
+# Build outputs
+node_modules/
+dist/
+target/
+release/
+*.jar
+*.war
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+**/application-local.yml
+**/application-local.yaml
+infra/ragflow/scripts/deploy/deploy.conf
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs and runtime data
+*.log
+logs/
+*.pid
+*.seed
+__pycache__/
+*.pyc
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Archives and generated documents
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.docx
+!app/kb-assistant/web/package-lock.json
+
+# Local agent / tooling state
+.claude/
+.qoder/
+.cursor/
+.omc/
+.marscode/
+.codebuddy/
+vibe_images/
+
+# Temporary scratch
+tmp/
+scratch/

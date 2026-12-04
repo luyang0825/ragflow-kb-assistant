@@ -1,0 +1,101 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: kb-assistant-server
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# RAGFlow 连接配置。mock=true 时不访问 RAGFlow，用本地种子数据演示。
+# 生产：RAGFLOW_MOCK=false + RAGFLOW_BASE_URL / RAGFLOW_API_KEY。
+ragflow:
+  base-url: ${RAGFLOW_BASE_URL:}
+  api-key: ${RAGFLOW_API_KEY:}
+  # 未指定时回退到知识库目录里的 assistant-id（种子为 demo-assistant）
+  default-assistant-id: ${RAGFLOW_DEFAULT_ASSISTANT_ID:}
+  mock: ${RAGFLOW_MOCK:true}
+  connect-timeout-ms: 5000
+  read-timeout-ms: 120000
+  # RAGFlow「解析文档」端点，不同版本可调（默认 POST /api/v1/datasets/{datasetId}/chunks）
+  parse-path-template: /api/v1/datasets/{datasetId}/chunks
+  # 检索增强（AI 总结 / 相关搜索 / Mindmap）使用的内部检索应用；
+  # 未指定 ID 时按名称查找，不存在则自动创建（kb_ids 留空，检索范围由 BFF 按权限逐次传入）。
+  search-app-id: ${RAGFLOW_SEARCH_APP_ID:}
+  search-app-name: ${RAGFLOW_SEARCH_APP_NAME:kb-assistant-search-runtime}
+  # Mindmap 生成用的内部辅助助手（纯 LLM 流式补全，未指定时按名称自动创建）
+  helper-chat-name: ${RAGFLOW_HELPER_CHAT_NAME:kb-assistant-mindmap-helper}
+
+# 本地演示的身份与权限种子数据。
+# 生产环境由业务系统 RBAC 提供这些映射，接口层不变。
+kb:
+  # 演示登录：强制登录后前端携带 X-User-Id；未登录请求不再回退默认身份。
+  # 所有演示账号密码统一，正式环境接 SSO 后由 KB_DEMO_PASSWORD 关闭或替换。
+  default-user: ${KB_DEFAULT_USER:}
+  demo-password: ${KB_DEMO_PASSWORD:kb-demo-2026}
+  # 历史会话：每个用户保留的会话上限（跨知识库），超出自动删除最旧会话
+  chat:
+    max-sessions: ${KB_CHAT_MAX_SESSIONS:10}
+  # 权限库（kb_assistant，kbx_ 前缀表）。url 为空时回退到下方 users/groups/datasets 种子。
+  # 生产通过环境变量注入：KB_DB_URL / KB_DB_USERNAME / KB_DB_PASSWORD。
+  db:
+    url: ${KB_DB_URL:}
+    username: ${KB_DB_USERNAME:}
+    password: ${KB_DB_PASSWORD:}
+  cors-origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    # 局域网其他机器经 IP 访问 Vite（5173）时，转发到 BFF 的 Origin 是该 IP
+    - "http://*:5173"
+  users:
+    - id: demo-reader
+      display-name: 张只读（验收员）
+      groups: [audit-team]
+    - id: demo-contributor
+      display-name: 李贡献（项目成员）
+      groups: [audit-team, project-a-team]
+    - id: demo-admin
+      display-name: 王管理（知识库管理员）
+      groups: [kb-admins]
+    # 演示管理员账号（与迁移库人员编号对应；无库模式同样可用）
+    - id: A1001
+      display-name: 陈示例
+      groups: [kb-admins]
+    - id: A1002
+      display-name: 林示例
+      groups: [kb-admins]
+  groups:
+    "audit-team":
+      role: KB_READER
+      datasets: [system-handbook, project-a-docs, platform-handbook]
+    "project-a-team":
+      role: KB_CONTRIBUTOR
+      datasets: [project-a-docs]
+    "kb-admins":
+      role: KB_ADMIN
+      datasets: ["*"]
+  # BFF 侧知识库目录：scope=system|project；project-id 用于 metadata_condition；
+  # assistant-id 对应 RAGFlow 聊天助手（chats_openai 的 {chat_id}）。
+  datasets:
+    - id: system-handbook
+      name: 综合系统制度手册
+      scope: system
+    - id: project-a-docs
+      name: 审计项目A底稿资料
+      scope: project
+      project-id: proj-a
+      assistant-id: mock-assistant-a
+    - id: project-b-docs
+      name: 审计项目B底稿资料
+      scope: project
+      project-id: proj-b
+      assistant-id: mock-assistant-b
+    # 真实 RAGFlow 知识库（live 模式按 id/名称与远端匹配）。
+    # 注意：RAGFlow 要求库内有解析完成的文档才允许把库绑定到助手；
+    # 助手与 API Key 同属一个租户，更换 Key 时 chat_id 需成套更新。
+    - id: platform-handbook
+      name: 平台操作手册
+      scope: system
+      assistant-id: demo-assistant

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ragflow-env
+  namespace: ragflow
+  labels:
+    app.kubernetes.io/name: ragflow
+data:
+  # 文档引擎：与 scripts/deploy/install-all.sh 的默认引擎一致
+  DOC_ENGINE: "elasticsearch"
+  # 存储后端，必须与 service_conf.yaml 的 general.storage_engine 一致
+  STORAGE_IMPL: "s3"
+  TZ: "Asia/Shanghai"
+  # MySQL（外置数据库服务器）
+  MYSQL_HOST: "192.0.2.12"
+  MYSQL_PORT: "3306"
+  MYSQL_USER: "rag"
+  MYSQL_DBNAME: "rag_flow"
+  # 裸机中间件服务器：Redis/NATS/Elasticsearch 由 install-all.sh 装在这台
+  # 换服务器时改 KVROCKS_HOST、NATS_HOST、ES_HOST 三处即可
+  KVROCKS_HOST: "198.51.100.11"
+  KVROCKS_PORT: "6379"
+  KVROCKS_USERNAME: ""
+  NATS_HOST: "198.51.100.11"
+  NATS_PORT: "4222"
+  ES_HOST: "198.51.100.11"
+  ES_PORT: "9200"
+  ES_USER: "elastic"
+  # S3 兼容存储
+  S3_ENDPOINT: "http://s3.example.com:8060"
+  S3_REGION: "us-east-1"
+  S3_BUCKET: "kb-artifacts"
+  S3_PREFIX_PATH: "ragflow-storage"

@@ -1,0 +1,24 @@
+# ============================================================
+# 本地配置模板：复制为同目录下的 application-local.yml 并填入真实值
+# （application-local.yml 已被 .gitignore 排除，不会提交到仓库）
+# 启动：java -jar target/kb-assistant-server-0.1.0.jar --spring.profiles.active=local
+# 优先级：环境变量 > 本文件 > application.yml
+# ============================================================
+
+ragflow:
+  mock: false
+  base-url: http://<ragflow-host>:<port>
+  api-key: ragflow-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  # 聊天助手（chat_id）须与 api-key 属于同一 RAGFlow 租户
+  default-assistant-id: <chat-id>
+  # 可选：检索增强（AI 总结 / 相关搜索 / Mindmap）使用的内部检索应用。
+  # 留空则按名称自动查找/创建，应用配置由 BFF 维护。
+  # search-app-id:
+  # search-app-name: kb-assistant-search-runtime
+  # helper-chat-name: kb-assistant-mindmap-helper
+
+kb:
+  db:
+    url: 'jdbc:mysql://<mysql-host>:3306/kb_assistant?useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2b8&useSSL=false&allowPublicKeyRetrieval=true'
+    username: <user>
+    password: '<password>'

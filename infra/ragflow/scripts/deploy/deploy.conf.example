@@ -1,0 +1,60 @@
+# ============================================================
+# RAGFlow 中间件一键部署配置
+#
+# 用法:
+#   cp deploy.conf.example deploy.conf
+#   chmod 600 deploy.conf
+#   vi deploy.conf          # 按需修改 ES 密码等
+#   bash install-all.sh
+#
+# deploy.conf 含 ES/S3 凭据，已在 .gitignore 中排除，不要提交。
+# 同名环境变量优先于本文件，例:
+#   ES_HEAP=4g bash install-all.sh
+# ============================================================
+
+# ---------- 文档引擎 ----------
+# 默认 Elasticsearch 8.17.3；Infinity 0.7.5 要求 glibc >= 2.30，CentOS 7 不可用
+DOC_ENGINE=elasticsearch
+
+# ES 堆大小与 elastic 用户密码（需与 k8s/secret.yaml 的 ELASTIC_PASSWORD 一致）
+ES_HEAP=2g
+ES_PASSWORD=CHANGE_ME_MIDDLEWARE_PASSWORD
+
+# 可选：离线包 sha512 校验（1=开启，需外网拉 .sha512）
+# ES_VERIFY=0
+# 自带 JDK 无法在当前系统运行时，指定兼容的 JDK（如 Amazon Corretto 21）
+# ES_JAVA_HOME=/usr/lib/jvm/corretto-21
+
+# ---------- S3 兼容存储 ----------
+# RAGFlow 应用侧使用（STORAGE_IMPL=s3），k8s 中另有 AK/SK；
+# 只有部署 Infinity 时脚本本身才需要 AK/SK
+S3_ENDPOINT=http://s3.example.com:8060
+S3_REGION=us-east-1
+# S3_ACCESS_KEY=
+# S3_SECRET_KEY=
+
+# ---------- 可选：Infinity（需 glibc >= 2.30） ----------
+# INFINITY_USE_S3=1
+# INFINITY_S3_BUCKET=kb-artifacts
+# INFINITY_S3_PREFIX=ragflow-infinity-storage
+# CPU 变体，默认自动识别；可选 v2/v3/v4
+# INFINITY_VARIANT=v3
+# INFINITY_BUFFER=4GB
+# rclone 网关端口（只监听 127.0.0.1）与离线版本
+# GATEWAY_PORT=9005
+# RCLONE_VERSION=1.76.0
+
+# ---------- Harbor 镜像仓库（KubeSphere 拉取） ----------
+# 推送脚本 push-image.sh 使用；k8s/deployment.yaml 的 image 需与推送地址一致
+# HARBOR_USER=
+# HARBOR_PASSWORD=
+
+# ---------- 通用 ----------
+# 离线包装目录
+# PKG_DIR=/opt/packages
+# 缓存/队列
+# REDIS_PASSWORD=CHANGE_ME_MIDDLEWARE_PASSWORD
+# NATS_MAX_FILE_STORE=10GB
+# 预检选项：1=自动修 CentOS 7 EOL 源 / 自动装基础工具
+# FIX_REPOS=1
+# INSTALL_TOOLS=1

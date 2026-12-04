@@ -1,0 +1,270 @@
+/* ---------- 知识库管理页 ---------- */
+
+.kb-page-card {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto 48px;
+}
+
+.kb-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.kb-page-sub {
+  margin: 4px 0 0;
+  color: #5b6b7f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kb-page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.kb-page-search {
+  width: 240px;
+  padding: 8px 12px;
+  border: 1px solid var(--kb-line);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kb-page-search:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.kb-page-create {
+  white-space: nowrap;
+}
+
+.kb-page-readonly {
+  color: #6b7a8c;
+  font-size: 12px;
+}
+
+.kb-page-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kb-page-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--kb-line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kb-page-row:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.08);
+}
+
+.kb-page-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kb-page-name {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  min-width: 0;
+}
+
+.kb-page-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-page-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.kb-page-meta-muted {
+  color: #94a3b8;
+}
+
+.kb-page-meta-warn {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.kb-page-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.kb-page-id {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11.5px;
+}
+
+.kb-page-badge {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kb-page-edit {
+  flex-shrink: 0;
+}
+
+.kb-page-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: #5b6b7f;
+  font-size: 13px;
+}
+
+.kb-page-empty p {
+  margin: 0 0 10px;
+}
+
+/* ---------- 弹窗 ---------- */
+
+.kb-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.kb-modal {
+  width: min(680px, 100%);
+  max-height: min(86vh, 900px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.kb-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.kb-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.kb-modal-sub {
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  color: #475569;
+  font-size: 12.5px;
+}
+
+.kb-modal-close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kb-modal-close:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.kb-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.kb-modal-tip {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.kb-modal-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.kb-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #eef2f7;
+}
+
+@media (max-width: 640px) {
+  .kb-page-toolbar {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .kb-page-search {
+    flex: 1;
+    width: auto;
+  }
+}

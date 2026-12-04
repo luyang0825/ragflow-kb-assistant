@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+*.local
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# 本地私密配置（真实 RAGFlow key / 数据库口令，绝不提交）
+server/config/application-local.yml

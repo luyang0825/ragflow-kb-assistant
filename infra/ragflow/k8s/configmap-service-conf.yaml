@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ragflow-service-conf
+  namespace: ragflow
+  labels:
+    app.kubernetes.io/name: ragflow
+data:
+  service_conf.yaml.template: |
+    general:
+      heartbeat_interval: 3s
+      # 必须与 STORAGE_IMPL 环境变量一致，否则启动即报错
+      storage_engine: s3
+      # 文档引擎；必须与 DOC_ENGINE 环境变量一致
+      doc_engine: elasticsearch
+      cache_engine: redis
+      queue_engine: nats
+    api:
+      host: 0.0.0.0
+      http_port: 9380
+      trusted_proxies: ['127.0.0.0/8', '::1/128']
+    admin:
+      host: 0.0.0.0
+      http_port: 9381
+    mysql:
+      name: '${MYSQL_DBNAME:-rag_flow}'
+      user: '${MYSQL_USER:-rag}'
+      password: '${MYSQL_PASSWORD}'
+      host: '${MYSQL_HOST}'
+      port: ${MYSQL_PORT:-3306}
+      max_connections: 900
+      stale_timeout: 300
+      # 与 MySQL 服务器 max_allowed_packet (512MB) 保持一致
+      max_allowed_packet: ${MYSQL_MAX_PACKET:-536870912}
+    s3:
+      access_key: '${ACCESS_KEY}'
+      secret_key: '${SECRET_KEY}'
+      endpoint_url: '${S3_ENDPOINT}'
+      # 字段名是 region_name，不是 region
+      region_name: '${S3_REGION}'
+      bucket: '${S3_BUCKET}'
+      prefix_path: '${S3_PREFIX_PATH}'
+      signature_version: 'v4'
+      addressing_style: 'path'
+    es:
+      hosts: 'http://${ES_HOST:-198.51.100.11}:${ES_PORT:-9200}'
+      username: '${ES_USER:-elastic}'
+      password: '${ELASTIC_PASSWORD}'
+    kvrocks:
+      db: 1
+      username: '${KVROCKS_USERNAME:-}'
+      password: '${REDIS_PASSWORD}'
+      host: '${KVROCKS_HOST:-kvrocks}:${KVROCKS_PORT:-6379}'
+    nats:
+      host: ${NATS_HOST:-nats}
+      port: ${NATS_PORT:-4222}
+    ingestor:
+      concurrent_workers: 1
+      page_concurrency: 2
+      compiler_pool_size: 0
+    file_syncer:
+      max_concurrent_syncs: 5
+    log:
+      level: info
+      format: text
+      path: logs
+      max_size: 100
+      max_backups: 10
+      max_age: 30
+      compress: true

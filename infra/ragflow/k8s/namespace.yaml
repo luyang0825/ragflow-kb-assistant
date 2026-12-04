@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ragflow
+  labels:
+    app.kubernetes.io/name: ragflow
+    app.kubernetes.io/part-of: knowledge-platform

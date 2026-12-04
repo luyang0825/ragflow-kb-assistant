@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ragflow
+  namespace: ragflow
+  labels:
+    app.kubernetes.io/name: ragflow
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: ragflow
+    app.kubernetes.io/component: server
+  ports:
+    - name: http-web
+      port: 80
+      targetPort: 80
+      protocol: TCP
+    - name: http-api
+      port: 9380
+      targetPort: 9380
+      protocol: TCP
+    - name: http-admin
+      port: 9381
+      targetPort: 9381
+      protocol: TCP
